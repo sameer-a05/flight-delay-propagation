@@ -47,3 +47,17 @@ def evaluate(y_true, scores, threshold):
 def comparison_table(rows):
     """rows: dict of model name -> evaluate(...) output."""
     return pd.DataFrame(rows).T
+
+
+def top_decile_precision(y_true, scores):
+    """Share of the 10% highest-risk flights that actually left 15+ min late.
+
+    Answers a practical question: if an airline could only watch one flight in
+    ten, how often would its attention land on a flight that really was late?
+    Returns NaN for a constant score, which cannot rank flights at all.
+    """
+    scores = np.asarray(scores, dtype=float)
+    if np.unique(scores).size == 1:
+        return np.nan
+    cutoff = np.quantile(scores, 0.9)
+    return float(np.asarray(y_true)[scores >= cutoff].mean())

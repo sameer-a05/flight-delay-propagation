@@ -2,3 +2,6 @@ config.py
 data/
 *.csv
 *.zip
+*.parquet
+__pycache__/
+.ipynb_checkpoints/
